@@ -505,26 +505,40 @@ export default function SchoolChoice() {
        SAVE CURRENT CHOICES
        ====================================================== */
 
-    saveChoices(
-      choices
-    );
+  //   saveChoices(
+  //     choices
+  //   );
+  //   navigate("/preview", {
+  //     state: {
+  //       selectionId,
+  //       selectionData,
+  //       choices,
+  //       schools,
+  //       candidate,
+  //     },
+  //   });
+  // };
+    const remainingSchoolIds = schools
+      .filter((school) => !choices.includes(school._id))
+      .map((school) => school._id);
 
+    const finalChoices = [
+      ...choices,
+      ...remainingSchoolIds,
+    ];
 
-    /* ======================================================
-       GO TO PREVIEW
-       ====================================================== */
+    saveChoices(finalChoices);
 
     navigate("/preview", {
       state: {
         selectionId,
         selectionData,
-        choices,
+        choices: finalChoices,
         schools,
         candidate,
       },
     });
   };
-
 
   /* =========================================================
      UI
