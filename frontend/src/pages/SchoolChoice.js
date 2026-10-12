@@ -65,7 +65,7 @@ export default function SchoolChoice() {
      Future me 10 ko 15 / 20 / etc. kar sakte ho.
      ========================================================= */
 
-  const MIN_SCHOOL_CHOICES = 10;
+  const MIN_SCHOOL_CHOICES = 1;
 
 
   /* =========================================================
