@@ -9,7 +9,12 @@ const schoolSchema = new mongoose.Schema({
   schoolName: String,
   post: String,
   subject: String,
-  area:String
+  area:String,
+   subjectGroup: {
+    type: String,
+    required: true,
+    trim: true
+  }
 
 }, { timestamps: true });
 
