@@ -36,10 +36,10 @@ export default function PreviewPage() {
                 return;
             }
 
-            if (safeChoices.length !== safeSchools.length) {
-                alert("Please select all schools before final submit");
-                return;
-            }
+            // if (safeChoices.length !== safeSchools.length) {
+            //     alert("Please select all schools before final submit");
+            //     return;
+            // }
 
             setLoading(true);
 
