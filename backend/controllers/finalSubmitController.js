@@ -578,7 +578,7 @@ export const finalSubmit = async (req, res) => {
         },
       },
       {
-        new: true,
+        returnDocument: "after",
         runValidators: true,
       }
     );
