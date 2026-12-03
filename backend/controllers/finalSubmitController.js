@@ -373,24 +373,56 @@ export const finalSubmit = async (req, res) => {
     // REMOVE DUPLICATE SCHOOL IDs
     // ========================================
 
-    const selectedSchoolIds = [
-      ...new Set(
-        choices.map((id) => String(id))
-      ),
-    ];
+    // const selectedSchoolIds = [
+    //   ...new Set(
+    //     choices.map((id) => String(id))
+    //   ),
+    // ];
 
-    // Validate School IDs
-    if (
-      selectedSchoolIds.some(
-        (id) => !mongoose.Types.ObjectId.isValid(id)
-      )
-    ) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid school ID",
-      });
-    }
+    // // Validate School IDs
+    // if (
+    //   selectedSchoolIds.some(
+    //     (id) => !mongoose.Types.ObjectId.isValid(id)
+    //   )
+    // ) {
+    //   return res.status(400).json({
+    //     success: false,
+    //     message: "Invalid school ID",
+    //   });
+    // }
 
+    // ========================================
+// GET AND VALIDATE SCHOOL IDs
+// ========================================
+
+const selectedSchoolIds = [
+  ...new Set(
+    choices.map((choice) => {
+      // Agar choice object hai
+      if (typeof choice === "object" && choice !== null) {
+        return String(choice._id || choice.id || "");
+      }
+
+      // Agar choice direct ID hai
+      return String(choice);
+    })
+  ),
+];
+
+// Invalid IDs check
+const invalidIds = selectedSchoolIds.filter(
+  (id) => !mongoose.Types.ObjectId.isValid(id)
+);
+
+if (invalidIds.length > 0) {
+  console.log("Invalid School IDs:", invalidIds);
+
+  return res.status(400).json({
+    success: false,
+    message: "Invalid school ID",
+    invalidIds,
+  });
+}
 
     // ========================================
     // CHECK SELECTION EXISTS
