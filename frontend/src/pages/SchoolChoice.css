@@ -10,6 +10,7 @@
   border-radius: 8px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
   align-items: center;
+}
   
 
 .school-form-grid {
@@ -514,7 +515,11 @@
   /* ---------------------------------------------
      HEADER
      --------------------------------------------- */
-
+.school-choice-data{
+  width: 100%;
+}
+  
+   
   .school-form-header {
     grid-template-columns: 1fr;
 
@@ -573,6 +578,9 @@
    ========================================================= */
 
 @media (max-width: 480px) {
+   .school-choice-data{
+  width: 100%;
+}
 
   .school-selection-container {
     gap: 12px;
