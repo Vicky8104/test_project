@@ -24,7 +24,7 @@
    SCHOOL HEADER
    ========================================================= */
 
-.school-form-header {
+/* .school-form-header {
   display: grid;
 
   grid-template-columns:
@@ -33,14 +33,14 @@
   gap: 15px;
 
   margin-bottom: 25px;
-}
+} */
 
 
 /* =========================================================
    SCHOOL SELECTION CONTAINER
    ========================================================= */
 
-/* .school-selection-container {
+.school-selection-container {
   display: grid;
 
   grid-template-columns:
@@ -51,7 +51,7 @@
   width: 100%;
 
   margin-top: 20px;
-} */
+}
 .school-form-header {
   display: grid;
 
