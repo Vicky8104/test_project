@@ -511,11 +511,8 @@
   /* ---------------------------------------------
      HEADER
      --------------------------------------------- */
-.school-choice-data{
-  width: 100%;
-}
-  
-   
+
+
   .school-form-header {
     grid-template-columns: 1fr;
 
@@ -574,9 +571,6 @@
    ========================================================= */
 
 @media (max-width: 480px) {
-   .school-choice-data{
-  width: 100%;
-}
 
   .school-selection-container {
     gap: 12px;
