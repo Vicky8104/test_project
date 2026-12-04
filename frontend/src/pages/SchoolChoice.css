@@ -3,7 +3,7 @@
    SCHOOL FORM GRID
    ========================================================= */
 .school-choice-data{
-  width: 75%;
+  width: 1200px;
   margin: 40px auto;
   background: white;
   padding: 35px;
@@ -71,7 +71,7 @@
 .available-schools-box,
 .selected-schools-box {
   width: 100%;
-   height:auto;
+   height:80%;
 
   border: 1px solid #ccc;
 
