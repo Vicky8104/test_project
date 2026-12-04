@@ -72,7 +72,6 @@
 .available-schools-box,
 .selected-schools-box {
   width: 100%;
-
   border: 1px solid #ccc;
 
   border-radius: 6px;
@@ -127,10 +126,9 @@
    ========================================================= */
 
 .available-school-list {
-  max-height: 450px;
-
+  height: 750px;
+  max-height: 750px;
   overflow-y: auto;
-
   width: 100%;
 }
 
@@ -235,10 +233,9 @@
    ========================================================= */
 
 .selected-school-list {
-  max-height: 450px;
-
+  height: 750px;
+  max-height: 750px;
   overflow-y: auto;
-
   width: 100%;
 }
 
