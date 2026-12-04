@@ -1,652 +1,500 @@
 
-/* =========================================================
-   SCHOOL FORM GRID
-   ========================================================= */
-.school-choice-data{
-  width: 1200px;
-  margin: 40px auto;
-  background: white;
-  padding: 35px;
-  border-radius: 8px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-  align-items: center;
-  
+/* =====================================
+   SCHOOL CHOICE PAGE
+===================================== */
 
-.school-form-grid {
-  display: flex;
-  flex-direction: column;
+.school-choice-data {
   width: 100%;
-  gap: 12px;
-}
-
-
-/* =========================================================
-   SCHOOL HEADER
-   ========================================================= */
-
-/* .school-form-header {
-  display: grid;
-
-  grid-template-columns:
-    repeat(3, 1fr);
-
-  gap: 15px;
-
-  margin-bottom: 25px;
-} */
-
-
-/* =========================================================
-   SCHOOL SELECTION CONTAINER
-   ========================================================= */
-
-.school-selection-container {
-  display: grid;
-
-  grid-template-columns:
-    1fr 1fr;
-
-  gap: 20px;
-
-  width: 100%;
-
-  margin-top: 20px;
-}
-.school-form-header {
-  display: grid;
-
-  grid-template-columns:
-    repeat(150px, 1fr, 150px, 1fr, 150px, 1fr);
-
-  gap: 15px;
-
-  margin-bottom: 25px;
-}
-
-
-/* =========================================================
-   AVAILABLE / SELECTED BOX
-   ========================================================= */
-
-.available-schools-box,
-.selected-schools-box {
-  width: 100%;
-   height:80%;
-
-  border: 1px solid #ccc;
-
-  border-radius: 6px;
-
-  background: #fff;
-
-  overflow: hidden;
-
+  min-height: 100vh;
+  padding: 35px 4%;
+  background: #f3f6fb;
   box-sizing: border-box;
 }
 
+/* MAIN CONTAINER */
 
-/* =========================================================
-   BOX HEADER
-   ========================================================= */
+.school-choice-data .form-container {
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 35px 40px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+  box-sizing: border-box;
+}
+
+/* PAGE TITLE */
+
+.school-choice-data .form-container > h2 {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: #183b67;
+  margin: 0 0 30px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid #e8edf5;
+}
+
+/* HEADER SECTION */
+
+.school-form-header {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  padding: 25px;
+  background: #f7f9fc;
+  border: 1px solid #e4eaf2;
+  border-radius: 12px;
+  margin-bottom: 35px;
+}
+
+.school-form-header .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.school-form-header label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #344966;
+}
+
+.school-form-header input {
+  width: 100%;
+  height: 45px;
+  padding: 0 14px;
+  border: 1px solid #d6deea;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #344966;
+  font-size: 15px;
+  font-weight: 500;
+  outline: none;
+  box-sizing: border-box;
+}
+
+/* FORM HEADING */
+
+.school-choice-data form > h2 {
+  font-size: 22px;
+  color: #183b67;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+/* SCHOOL SELECTION MAIN GRID */
+
+.school-selection-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  width: 100%;
+  align-items: stretch;
+}
+
+/* BOTH SCHOOL BOXES */
+
+.available-schools-box,
+.selected-schools-box {
+  min-width: 0;
+  border: 1px solid #dfe6ef;
+  border-radius: 12px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* BOX HEADER */
 
 .school-box-header {
   display: flex;
-
   align-items: center;
-
   justify-content: space-between;
-
-  padding: 12px 15px;
-
-  background: #f5f5f5;
-
-  border-bottom: 1px solid #ddd;
+  padding: 17px 22px;
+  background: #edf4ff;
+  border-bottom: 1px solid #dce7f5;
 }
 
 .school-box-header h3 {
   margin: 0;
-
-  font-size: 16px;
-
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
+  color: #194b83;
 }
 
 .school-box-header span {
-  min-width: 25px;
-
-  text-align: center;
-
-  font-size: 13px;
-
-  color: #666;
-}
-
-
-/* =========================================================
-   AVAILABLE SCHOOL LIST
-   ========================================================= */
-
-.available-school-list {
-  max-height: 450px;
-
-  overflow-y: auto;
-
-  width: 100%;
-}
-
-
-/* =========================================================
-   AVAILABLE SCHOOL ROW
-   ========================================================= */
-
-.available-school-row {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
   display: flex;
-
   align-items: center;
-
-  justify-content: space-between;
-
-  gap: 10px;
-
-  min-height: 50px;
-
-  padding: 8px 12px;
-
-  border-bottom: 1px solid #eee;
-
-  box-sizing: border-box;
-}
-
-.available-school-row:last-child {
-  border-bottom: none;
-}
-
-.available-school-row:hover {
-  background: #fafafa;
-}
-
-
-/* =========================================================
-   AVAILABLE SCHOOL NAME
-   ========================================================= */
-
-.available-school-name {
-  flex: 1;
-
-  min-width: 0;
-
-  font-size: 14px;
-
-  line-height: 1.4;
-
-  word-break: break-word;
-}
-
-
-/* =========================================================
-   ADD BUTTON
-   ========================================================= */
-
-.add-school-button {
-  flex: 0 0 36px;
-
-  width: 36px;
-
-  height: 36px;
-
-  padding: 0;
-
-  display: flex;
-
-  align-items: center;
-
   justify-content: center;
-
-  border: 1px solid #ccc;
-
-  border-radius: 5px;
-
-  background: #fff;
-
-  font-size: 22px;
-
-  line-height: 1;
-
-  cursor: pointer;
-
+  background: #2563a6;
+  color: white;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
   box-sizing: border-box;
 }
 
-.add-school-button:hover:not(:disabled) {
-  background: #f1f1f1;
+/* SCHOOL LIST */
 
-  border-color: #999;
-}
-
-.add-school-button:disabled {
-  opacity: 0.5;
-
-  cursor: not-allowed;
-}
-
-
-/* =========================================================
-   SELECTED SCHOOL LIST
-   ========================================================= */
-
+.available-school-list,
 .selected-school-list {
-  max-height: 450px;
-
+  min-height: 380px;
+  max-height: 480px;
   overflow-y: auto;
-
-  width: 100%;
-}
-
-
-/* =========================================================
-   SELECTED SCHOOL ROW
-   ========================================================= */
-
-.selected-school-row {
-  display: flex;
-
-  align-items: center;
-
-  gap: 8px;
-
-  min-height: 55px;
-
-  padding: 8px 10px;
-
-  border-bottom: 1px solid #eee;
-
+  padding: 12px 16px;
   box-sizing: border-box;
 }
 
-.selected-school-row:last-child {
-  border-bottom: none;
-}
-
-.selected-school-row:hover {
-  background: #fafafa;
-}
-
-
-/* =========================================================
-   PREFERENCE NUMBER
-   ========================================================= */
-
-.preference-number {
-  flex: 0 0 32px;
-
-  width: 32px;
-
-  height: 32px;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  border: 1px solid #ccc;
-
-  border-radius: 50%;
-
-  background: #f5f5f5;
-
-  font-size: 13px;
-
-  font-weight: 600;
-}
-
-
-/* =========================================================
-   SELECTED SCHOOL NAME
-   ========================================================= */
-
-.selected-school-name {
-  flex: 1;
-
-  min-width: 0;
-
-  font-size: 14px;
-
-  line-height: 1.4;
-
-  word-break: break-word;
-}
-
-
-/* =========================================================
-   UP / DOWN BUTTON
-   ========================================================= */
-
-.preference-button {
-  flex: 0 0 32px;
-
-  width: 32px;
-
-  height: 32px;
-
-  padding: 0;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  border: 1px solid #ccc;
-
-  border-radius: 5px;
-
-  background: #fff;
-
-  font-size: 16px;
-
-  cursor: pointer;
-}
-
-.preference-button:hover:not(:disabled) {
-  background: #f1f1f1;
-
-  border-color: #999;
-}
-
-.preference-button:disabled {
-  opacity: 0.35;
-
-  cursor: not-allowed;
-}
-
-
-/* =========================================================
-   REMOVE BUTTON
-   ========================================================= */
-
-.remove-school-button {
-  flex: 0 0 32px;
-
-  width: 32px;
-
-  height: 32px;
-
-  padding: 0;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  border: 1px solid #ccc;
-
-  border-radius: 5px;
-
-  background: #fff;
-
-  font-size: 21px;
-
-  line-height: 1;
-
-  cursor: pointer;
-}
-
-.remove-school-button:hover:not(:disabled) {
-  background: #f1f1f1;
-
-  border-color: #999;
-}
-
-.remove-school-button:disabled {
-  opacity: 0.4;
-
-  cursor: not-allowed;
-}
-
-
-/* =========================================================
-   EMPTY MESSAGES
-   ========================================================= */
-
-.no-school-message,
-.no-selected-message {
-  padding: 30px 15px;
-
-  text-align: center;
-
-  color: #777;
-
-  font-size: 14px;
-
-  line-height: 1.6;
-}
-
-
-/* =========================================================
-   MINIMUM SCHOOL WARNING
-   ========================================================= */
-
-.school-warning {
-  width: 100%;
-
-  margin: 15px 0;
-
-  padding: 12px 15px;
-
-  border: 1px solid #ccc;
-
-  border-radius: 5px;
-
-  background: #f8f8f8;
-
-  text-align: center;
-
-  font-size: 13px;
-
-  line-height: 1.6;
-
-  color: #555;
-
-  box-sizing: border-box;
-}
-
-
-/* =========================================================
-   PREFERENCE INFORMATION
-   ========================================================= */
-
-.preference-info {
-  margin-top: 15px;
-
-  padding: 10px 15px;
-
-  border: 1px solid #ddd;
-
-  border-radius: 5px;
-
-  background: #f8f8f8;
-
-  text-align: center;
-
-  font-size: 13px;
-
-  line-height: 1.6;
-
-  color: #555;
-}
-
-
-/* =========================================================
-   SCROLLBAR
-   ========================================================= */
+/* SCROLLBAR */
 
 .available-school-list::-webkit-scrollbar,
 .selected-school-list::-webkit-scrollbar {
   width: 6px;
 }
 
-.available-school-list::-webkit-scrollbar-track,
-.selected-school-list::-webkit-scrollbar-track {
-  background: #f5f5f5;
-}
-
 .available-school-list::-webkit-scrollbar-thumb,
 .selected-school-list::-webkit-scrollbar-thumb {
-  background: #ccc;
-
+  background: #bdcadd;
   border-radius: 10px;
 }
 
-.available-school-list::-webkit-scrollbar-thumb:hover,
-.selected-school-list::-webkit-scrollbar-thumb:hover {
-  background: #999;
+/* AVAILABLE SCHOOL ROW */
+
+.available-school-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  margin-bottom: 10px;
+  background: #f8faff;
+  border: 1px solid #e7edf5;
+  border-radius: 8px;
+  transition: 0.2s ease;
 }
 
+.available-school-row:hover {
+  background: #edf5ff;
+  border-color: #9bbce6;
+  transform: translateY(-1px);
+}
 
-/* =========================================================
-   MOBILE
-   ========================================================= */
+.available-school-name {
+  flex: 1;
+  min-width: 0;
+  color: #344966;
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
 
-@media (max-width: 768px) {
+/* ADD BUTTON */
 
-  /* ---------------------------------------------
-     HEADER
-     --------------------------------------------- */
+.add-school-button {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 7px;
+  background: #198754;
+  color: white;
+  font-size: 23px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
 
-  .school-form-header {
-    grid-template-columns: 1fr;
+.add-school-button:hover {
+  background: #126b40;
+  transform: scale(1.07);
+}
 
-    gap: 12px;
+/* SELECTED SCHOOL ROW */
+
+.selected-school-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: #f5fbf7;
+  border: 1px solid #d9eee0;
+  border-radius: 8px;
+  transition: 0.2s ease;
+}
+
+.selected-school-row:hover {
+  background: #eaf7ee;
+  border-color: #a8d7b7;
+}
+
+/* PREFERENCE NUMBER */
+
+.preference-number {
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #2563a6;
+  color: white;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* SELECTED SCHOOL NAME */
+
+.selected-school-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #31533d;
+  overflow-wrap: anywhere;
+}
+
+/* PREFERENCE BUTTONS */
+
+.preference-button {
+  width: 31px;
+  height: 31px;
+  flex-shrink: 0;
+  border: 1px solid #cbd7e5;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #315477;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.preference-button:hover:not(:disabled) {
+  background: #2563a6;
+  color: #ffffff;
+  border-color: #2563a6;
+}
+
+.preference-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* REMOVE BUTTON */
+
+.remove-school-button {
+  width: 31px;
+  height: 31px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 6px;
+  background: #ffe8e8;
+  color: #dc3545;
+  font-size: 21px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.remove-school-button:hover {
+  background: #dc3545;
+  color: white;
+}
+
+/* EMPTY MESSAGES */
+
+.no-school-message,
+.no-selected-message {
+  min-height: 330px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #8793a5;
+  font-size: 15px;
+  text-align: center;
+}
+
+/* PREFERENCE INFORMATION */
+
+.preference-info {
+  margin-top: 25px;
+  padding: 20px 24px;
+  background: #f0f6ff;
+  border: 1px solid #d7e6fa;
+  border-left: 5px solid #2563a6;
+  border-radius: 9px;
+  color: #344966;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.preference-info strong {
+  color: #194b83;
+  font-weight: 700;
+}
+
+/* BOTTOM BUTTONS */
+
+.button-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.button-grid > div {
+  flex: 1;
+}
+
+.button-grid button {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 8px;
+  background: #64748b;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.button-grid > div:last-child button {
+  background: #2563a6;
+}
+
+.button-grid > div:first-child button:hover {
+  background: #475569;
+}
+
+.button-grid > div:last-child button:hover:not(:disabled) {
+  background: #174779;
+  transform: translateY(-2px);
+}
+
+.button-grid button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 992px) {
+
+  .school-choice-data {
+    padding: 25px 3%;
   }
 
-
-  /* ---------------------------------------------
-     AVAILABLE + SELECTED
-     --------------------------------------------- */
+  .school-choice-data .form-container {
+    padding: 28px 22px;
+  }
 
   .school-selection-container {
     grid-template-columns: 1fr;
-
-    gap: 15px;
+    gap: 22px;
   }
-
-
-  /* ---------------------------------------------
-     LIST HEIGHT
-     --------------------------------------------- */
 
   .available-school-list,
   .selected-school-list {
-    max-height: 400px;
-  }
-
-
-  /* ---------------------------------------------
-     HEADER
-     --------------------------------------------- */
-
-  .school-box-header {
-    padding: 11px 12px;
-  }
-
-  .school-box-header h3 {
-    font-size: 15px;
-  }
-
-
-  /* ---------------------------------------------
-     SCHOOL TEXT
-     --------------------------------------------- */
-
-  .available-school-name,
-  .selected-school-name {
-    font-size: 13px;
+    min-height: 250px;
+    max-height: 350px;
   }
 
 }
 
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
 
-/* =========================================================
-   SMALL MOBILE
-   ========================================================= */
+@media (max-width: 600px) {
 
-@media (max-width: 480px) {
-
-  .school-selection-container {
-    gap: 12px;
+  .school-choice-data {
+    padding: 12px;
   }
 
+  .school-choice-data .form-container {
+    padding: 20px 14px;
+    border-radius: 10px;
+  }
 
-  /* ---------------------------------------------
-     AVAILABLE SCHOOL
-     --------------------------------------------- */
+  .school-choice-data .form-container > h2 {
+    font-size: 22px;
+  }
+
+  .school-form-header {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 17px;
+  }
+
+  .school-choice-data form > h2 {
+    font-size: 19px;
+  }
+
+  .school-box-header {
+    padding: 14px;
+  }
+
+  .school-box-header h3 {
+    font-size: 16px;
+  }
+
+  .available-school-list,
+  .selected-school-list {
+    padding: 10px;
+    min-height: 200px;
+    max-height: 320px;
+  }
 
   .available-school-row {
-    padding: 8px 9px;
+    padding: 11px;
   }
-
-
-  /* ---------------------------------------------
-     SELECTED SCHOOL
-     --------------------------------------------- */
 
   .selected-school-row {
-    gap: 5px;
-
-    padding: 8px;
+    gap: 6px;
+    padding: 9px;
   }
 
-
-  .available-school-name,
-  .selected-school-name {
+  .selected-school-name,
+  .available-school-name {
     font-size: 12px;
   }
 
-
-  /* ---------------------------------------------
-     PREFERENCE NUMBER
-     --------------------------------------------- */
-
-  .preference-number {
-    flex: 0 0 29px;
-
-    width: 29px;
-
-    height: 29px;
-
-    font-size: 11px;
-  }
-
-
-  /* ---------------------------------------------
-     BUTTONS
-     --------------------------------------------- */
-
-  .add-school-button,
   .preference-button,
   .remove-school-button {
-    flex: 0 0 30px;
-
-    width: 30px;
-
-    height: 30px;
+    width: 28px;
+    height: 28px;
   }
 
-
-  .add-school-button {
-    font-size: 19px;
+  .preference-number {
+    width: 26px;
+    height: 26px;
   }
 
-
-  .preference-button {
-    font-size: 15px;
+  .button-grid {
+    flex-direction: column;
+    gap: 12px;
   }
 
+  .button-grid > div {
+    width: 100%;
+  }
 
-  .remove-school-button {
-    font-size: 19px;
+  .preference-info {
+    padding: 15px;
+    font-size: 13px;
   }
 
 }
