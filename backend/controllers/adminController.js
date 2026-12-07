@@ -311,7 +311,8 @@ export const updateCandidate = async (req, res) => {
         ifOther,
       },
       {
-        new: true,
+        // new: true,
+        returnDocument: "after",
         runValidators: true,
         session,
       }
@@ -407,7 +408,8 @@ export const updateSelection = async (req, res) => {
       },
       {
         // returnDocument: "after",
-        new: true,
+        // new: true,
+        returnDocument: "after",
         runValidators: true,
         session,
       }
@@ -509,7 +511,8 @@ export const updateSchool = async (req, res) => {
       },
       {
         // returnDocument: "after",
-        new: true,
+        // new: true,
+        returnDocument: "after",
         runValidators: true,
         session,
       }
