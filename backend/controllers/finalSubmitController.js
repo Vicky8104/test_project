@@ -1181,19 +1181,19 @@ export const finalSubmit = async (req, res) => {
     // DEBUG REQUEST DATA
     // ========================================
 
-    console.log("========== FINAL SUBMIT DEBUG ==========");
+    // console.log("========== FINAL SUBMIT DEBUG ==========");
 
-    console.log(
-      "Selection ID:",
-      selectionId
-    );
+    // console.log(
+    //   "Selection ID:",
+    //   selectionId
+    // );
 
-    console.log(
-      "Raw Choices:",
-      JSON.stringify(choices, null, 2)
-    );
+    // console.log(
+    //   "Raw Choices:",
+    //   JSON.stringify(choices, null, 2)
+    // );
 
-    console.log("========================================");
+    // console.log("========================================");
 
 
     // ========================================
@@ -1278,9 +1278,9 @@ export const finalSubmit = async (req, res) => {
     // VALIDATE SCHOOL IDs
     // ========================================
 
-    console.log("Extracted School IDs:", extractedIds);
+    // console.log("Extracted School IDs:", extractedIds);
 
-    console.log("Unique School IDs:", selectedSchoolIds);
+    // console.log("Unique School IDs:", selectedSchoolIds);
 
     const invalidIds = selectedSchoolIds.filter(
       (id) => !mongoose.Types.ObjectId.isValid(id)
@@ -1288,7 +1288,7 @@ export const finalSubmit = async (req, res) => {
 
     if (invalidIds.length > 0) {
 
-      console.log("INVALID SCHOOL IDs:", invalidIds);
+      // console.log("INVALID SCHOOL IDs:", invalidIds);
 
       return res.status(400).json({
         success: false,
@@ -1538,7 +1538,7 @@ export const finalSubmit = async (req, res) => {
 
   } catch (err) {
 
-    console.error("FINAL SUBMIT ERROR:", err);
+    // console.error("FINAL SUBMIT ERROR:", err);
 
     // Cleanup uploaded PDF if database operation fails
 
