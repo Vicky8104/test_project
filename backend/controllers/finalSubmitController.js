@@ -1099,7 +1099,9 @@
 // };
 
 
-// 3rd practice
+
+
+
 
 import FinalSubmission from "../models/FinalSubmission.js";
 import { createPDF } from "../utils/pdfGenerator.js";
@@ -1109,6 +1111,7 @@ import CounselingConfig from "../models/CounselingConfig.js";
 import Selection from "../models/Selections.js";
 import School from "../models/School.js";
 import mongoose from "mongoose";
+
 
 // ========================================
 // CHECK SUBMISSION API
@@ -1165,6 +1168,7 @@ export const finalSubmit = async (req, res) => {
   let uploadedPublicId = null;
 
   try {
+
     const {
       selectionId,
       candidate,
@@ -1172,9 +1176,23 @@ export const finalSubmit = async (req, res) => {
       choices,
     } = req.body;
 
+
+    // ========================================
+    // DEBUG REQUEST DATA
+    // ========================================
+
     console.log("========== FINAL SUBMIT DEBUG ==========");
-    console.log("Selection ID:", selectionId);
-    console.log("Raw Choices:", JSON.stringify(choices, null, 2));
+
+    console.log(
+      "Selection ID:",
+      selectionId
+    );
+
+    console.log(
+      "Raw Choices:",
+      JSON.stringify(choices, null, 2)
+    );
+
     console.log("========================================");
 
 
@@ -1220,11 +1238,13 @@ export const finalSubmit = async (req, res) => {
     // ========================================
 
     const getSchoolId = (choice) => {
+
       if (typeof choice === "string") {
         return choice.trim();
       }
 
       if (typeof choice === "object" && choice !== null) {
+
         const id =
           choice._id ??
           choice.id ??
@@ -1241,7 +1261,13 @@ export const finalSubmit = async (req, res) => {
       return "";
     };
 
+
     const extractedIds = choices.map(getSchoolId);
+
+
+    // ========================================
+    // REMOVE DUPLICATE IDs
+    // ========================================
 
     const selectedSchoolIds = [
       ...new Set(extractedIds),
@@ -1252,15 +1278,24 @@ export const finalSubmit = async (req, res) => {
     // VALIDATE SCHOOL IDs
     // ========================================
 
+    console.log("Extracted School IDs:", extractedIds);
+
+    console.log("Unique School IDs:", selectedSchoolIds);
+
     const invalidIds = selectedSchoolIds.filter(
       (id) => !mongoose.Types.ObjectId.isValid(id)
     );
 
     if (invalidIds.length > 0) {
+
+      console.log("INVALID SCHOOL IDs:", invalidIds);
+
       return res.status(400).json({
         success: false,
         message: "Invalid school ID",
         invalidIds,
+        receivedChoices: choices,
+        normalizedIds: selectedSchoolIds,
       });
     }
 
@@ -1345,6 +1380,7 @@ export const finalSubmit = async (req, res) => {
       ])
     );
 
+
     // Maintain selected preference order
 
     const selectedSchools = selectedSchoolIds.map(
@@ -1352,11 +1388,10 @@ export const finalSubmit = async (req, res) => {
     );
 
 
-    // ========================================
-    // CHECK ALL SCHOOLS EXIST
-    // ========================================
+    // Check all selected schools exist
 
     if (selectedSchools.some((school) => !school)) {
+
       const missingIds = selectedSchoolIds.filter(
         (id) => !schoolMap.has(id)
       );
@@ -1370,28 +1405,12 @@ export const finalSubmit = async (req, res) => {
 
 
     // ========================================
-    // EXTRACT SCHOOL NAMES
+    // GET SCHOOL NAMES
     // ========================================
-
-    // IMPORTANT:
-    // schoolName must match your School model field.
 
     const selectedSchoolNames = selectedSchools.map(
       (school) => school.schoolName
     );
-
-    if (
-      selectedSchoolNames.some(
-        (name) => typeof name !== "string" || !name.trim()
-      )
-    ) {
-      return res.status(400).json({
-        success: false,
-        message: "School name missing in School collection",
-      });
-    }
-
-    console.log("Selected School Names:", selectedSchoolNames);
 
 
     // ========================================
@@ -1405,6 +1424,7 @@ export const finalSubmit = async (req, res) => {
     });
 
 
+
     // ========================================
     // CLOUDINARY UPLOAD
     // ========================================
@@ -1413,6 +1433,7 @@ export const finalSubmit = async (req, res) => {
       `submission_${candidate.employeeId}_${selectionId}_${Date.now()}.pdf`;
 
     const upload = await new Promise((resolve, reject) => {
+
       const stream = cloudinary.uploader.upload_stream(
         {
           resource_type: "raw",
@@ -1421,17 +1442,20 @@ export const finalSubmit = async (req, res) => {
           overwrite: false,
         },
         (err, result) => {
+
           if (err) {
             reject(err);
           } else {
             resolve(result);
           }
+
         }
       );
 
       streamifier
         .createReadStream(pdfBuffer)
         .pipe(stream);
+
     });
 
     uploadedPublicId = upload.public_id;
@@ -1442,6 +1466,7 @@ export const finalSubmit = async (req, res) => {
     // ========================================
 
     const saved = await FinalSubmission.create({
+
       selectionId,
 
       // Candidate details
@@ -1468,7 +1493,7 @@ export const finalSubmit = async (req, res) => {
       selCategory: selectionData?.selCategory,
       splCategory: selectionData?.splCategory,
 
-      // SAVE SCHOOL NAMES IN DATABASE
+      // School Names
 
       choices: selectedSchoolNames,
 
@@ -1477,6 +1502,7 @@ export const finalSubmit = async (req, res) => {
       pdfUrl: upload.secure_url,
 
       status: "submitted",
+
     });
 
 
@@ -1509,7 +1535,9 @@ export const finalSubmit = async (req, res) => {
       data: saved,
     });
 
+
   } catch (err) {
+
     console.error("FINAL SUBMIT ERROR:", err);
 
     // Cleanup uploaded PDF if database operation fails
@@ -1534,6 +1562,10 @@ export const finalSubmit = async (req, res) => {
       success: false,
       message: err.message || "Error in final submit",
     });
+
   }
 };
+
+
+
 
