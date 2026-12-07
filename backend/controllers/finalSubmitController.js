@@ -923,6 +923,10 @@ export const finalSubmit = async (req, res) => {
       (id) => schoolMap.get(id)
     );
 
+    const selectedSchoolNames = selectedSchools.map(
+  (school) => school.schoolName
+);
+
 
     // Check all selected schools exist
 
@@ -949,6 +953,7 @@ export const finalSubmit = async (req, res) => {
       selectionData,
       schools: selectedSchools,
     });
+
 
 
     // ========================================
@@ -1021,7 +1026,8 @@ export const finalSubmit = async (req, res) => {
 
       // School IDs
 
-      choices: selectedSchoolIds,
+      // choices: selectedSchoolIds,
+      choices: selectedSchoolNames,
 
       // PDF
 
