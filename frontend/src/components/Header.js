@@ -90,7 +90,7 @@ export default function Header({ toggleSidebar }) {
           <div className="marquee">
             <div className="marquee-container1">
               <div className="marquee-text">
-                📢 अध्यापक लेवल प्रथम/द्वितीय (विभिन्न विषय) अधिशेष कार्मिक पदस्थापन काउंसलिग आवेदन की अन्तिम तिथि 08.12.2026 सांय 06:00 बजे है.
+                📢 अध्यापक लेवल प्रथम/द्वितीय (विभिन्न विषय) अधिशेष कार्मिक पदस्थापन काउंसलिग आवेदन की अन्तिम तिथि 10.12.2026 सांय 06:00 बजे है.
               </div>
             </div>
           </div>
