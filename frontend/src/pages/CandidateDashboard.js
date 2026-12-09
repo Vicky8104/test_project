@@ -120,7 +120,7 @@ export default function CandidateDashboard() {
               <h3>{item.post}</h3>
               <p>Area: {item.area}</p>
               <p>Subject: {item.subject}</p>
-                <p>Click this card for counseling</p>
+                <p>Click here for counseling</p>
             </div>
           ))
         )}
